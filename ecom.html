@@ -1,0 +1,3935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunar - Modern Shopping Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style id="app-style">
+        :root {
+            --midnight-blue: #1A1A2E;
+            --silver: #C0C0C0;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333333;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(192, 192, 192, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(192, 192, 192, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(192, 192, 192, 0);
+            }
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-shrink {
+            padding: 0.5rem 2rem;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar {
+            position: relative;
+            margin-right: 2rem;
+        }
+
+        .search-bar input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(192, 192, 192, 0.3);
+            border-radius: 50px;
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            color: var(--white);
+            width: 300px;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.15);
+            outline: none;
+            border-color: var(--silver);
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--silver);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li a {
+            color: var(--silver);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--silver);
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--white);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links li a.active {
+            color: var(--white);
+        }
+
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-icon {
+            color: var(--silver);
+            font-size: 1.3rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-icon:hover {
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* Floating Cart Button */
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 900;
+        }
+
+        .floating-cart:hover {
+            transform: scale(1.1);
+            background-color: var(--dark-gray);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #e74c3c;
+            color: var(--white);
+            font-size: 0.8rem;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .floating-cart i {
+            font-size: 1.5rem;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 72px; /* Header height */
+            min-height: calc(100vh - 72px - 200px); /* viewport height minus header and footer */
+        }
+
+        /* Home Page */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: var(--midnight-blue);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+
+        .hero-btn {
+            background-color: var(--silver);
+            color: var(--midnight-blue);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-btn:hover {
+            background-color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .section {
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-family: 'Rajdhani', sans-serif;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--midnight-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .section-title p {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--silver);
+        }
+
+        /* Categories Section */
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            position: relative;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-img {
+            transform: scale(1.1);
+        }
+
+        .category-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(26, 26, 46, 0.9), transparent);
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-content {
+            padding-bottom: 2rem;
+        }
+
+        .category-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .category-content p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Top Deals Section */
+        .top-deals {
+            background-color: var(--light-gray);
+        }
+
+        .deals-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .swiper {
+            width: 100%;
+            padding-bottom: 3rem;
+        }
+
+        .deal-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .deal-img-container {
+            position: relative;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            overflow: hidden;
+        }
+
+        .deal-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .deal-card:hover .deal-img {
+            transform: scale(1.05);
+        }
+
+        .deal-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #e74c3c;
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .deal-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .deal-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--midnight-blue);
+            font-weight: 600;
+        }
+
+        .deal-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .current-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--midnight-blue);
+            margin-right: 0.8rem;
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .deal-btn {
+            margin-top: auto;
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .deal-btn:hover {
+            background-color: var(--dark-gray);
+        }
+
+        /* New Arrivals Section */
+        .new-arrivals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img-container {
+            position: relative;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            overflow: hidden;
+        }
+
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--midnight-blue);
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--midnight-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-btn {
+            margin-top: auto;
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-btn:hover {
+            background-color: var(--dark-gray);
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background-color: var(--midnight-blue);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .newsletter-content {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--white);
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .newsletter p {
+            margin-bottom: 2rem;
+            color: var(--silver);
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+        }
+
+        .newsletter-btn {
+            background-color: var(--silver);
+            color: var(--midnight-blue);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--white);
+        }
+
+        /* Shop Page */
+        .shop-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .filters {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 90px; /* Header height + some spacing */
+            height: fit-content;
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+
+        .filter-title {
+            font-size: 1.2rem;
+            color: var(--midnight-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-title i {
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .filter-option input[type="checkbox"] {
+            accent-color: var(--midnight-blue);
+            width: 16px;
+            height: 16px;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .price-range {
+            margin-top: 1rem;
+        }
+
+        .price-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 5px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--midnight-blue);
+            cursor: pointer;
+        }
+
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .clear-filters {
+            background-color: transparent;
+            color: var(--midnight-blue);
+            border: 1px solid var(--midnight-blue);
+            padding: 0.7rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .clear-filters:hover {
+            background-color: var(--light-gray);
+        }
+
+        .shop-products {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .results-count {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .sort-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: var(--white);
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--midnight-blue);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+            gap: 0.5rem;
+        }
+
+        .page-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: var(--white);
+            color: var(--dark-gray);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid #ddd;
+        }
+
+        .page-item:hover {
+            background-color: var(--light-gray);
+        }
+
+        .page-item.active {
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            border-color: var(--midnight-blue);
+        }
+
+        /* Product Details Page */
+        .product-details {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .breadcrumbs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .breadcrumbs a {
+            color: #666;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--midnight-blue);
+        }
+
+        .breadcrumbs .separator {
+            margin: 0 0.25rem;
+        }
+
+        .product-details-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .product-gallery {
+            position: relative;
+        }
+
+        .main-image-container {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            height: 500px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .zoom-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            cursor: zoom-in;
+        }
+
+        .zoom-overlay i {
+            font-size: 2rem;
+        }
+
+        .main-image-container:hover .zoom-overlay {
+            opacity: 1;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .thumbnail.active, .thumbnail:hover {
+            opacity: 1;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1rem 0;
+        }
+
+        .product-details-category {
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-details-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--midnight-blue);
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .product-details-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--midnight-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-details-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .stars i {
+            color: #FFD700;
+        }
+
+        .review-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .product-details-description {
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .product-variants {
+            margin-bottom: 2rem;
+        }
+
+        .variant-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .variant-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .variant-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .variant-option {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .variant-option:hover {
+            border-color: var(--midnight-blue);
+        }
+
+        .variant-option.active {
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            border-color: var(--midnight-blue);
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .color-option.active::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            width: calc(100% + 10px);
+            height: calc(100% + 10px);
+            border-radius: 50%;
+            border: 1px solid var(--midnight-blue);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--light-gray);
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 50px;
+            border: none;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .quantity-input:focus {
+            outline: none;
+        }
+
+        .add-to-cart-btn {
+            flex-grow: 1;
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--dark-gray);
+        }
+
+        .wishlist-btn {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: transparent;
+            color: #666;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .wishlist-btn:hover {
+            background-color: #f8f8f8;
+            color: #e74c3c;
+        }
+
+        .product-meta {
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-item span {
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .product-share {
+            margin-top: 1.5rem;
+        }
+
+        .product-share span {
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+
+        .share-icons {
+            display: inline-flex;
+            gap: 1rem;
+        }
+
+        .share-icon {
+            color: #666;
+            transition: var(--transition);
+        }
+
+        .share-icon:hover {
+            color: var(--midnight-blue);
+        }
+
+        .product-tabs {
+            margin-top: 4rem;
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background-color: transparent;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--midnight-blue);
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            color: var(--midnight-blue);
+        }
+
+        .tab-btn.active {
+            color: var(--midnight-blue);
+        }
+
+        .tab-btn.active::after {
+            width: 100%;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content p {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .related-products {
+            margin-top: 4rem;
+        }
+
+        /* Cart & Checkout Pages */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background-color: var(--white);
+            z-index: 1100;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-overlay.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+            color: var(--midnight-blue);
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .close-cart {
+            font-size: 1.5rem;
+            color: #666;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            color: var(--midnight-blue);
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .cart-empty i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .cart-empty p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-empty .hero-btn {
+            display: inline-block;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--midnight-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-variant {
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+
+        .qty-btn:hover {
+            background-color: #f8f8f8;
+        }
+
+        .remove-item {
+            color: #e74c3c;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .remove-item:hover {
+            text-decoration: underline;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-subtotal {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .cart-subtotal span:last-child {
+            font-size: 1.2rem;
+            color: var(--midnight-blue);
+        }
+
+        .cart-footer .hero-btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Checkout Page */
+        .checkout-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 3rem;
+        }
+
+        .checkout-steps {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .checkout-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #eee;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-number.active {
+            background-color: var(--midnight-blue);
+            color: var(--white);
+        }
+
+        .step-title {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .step-title.active {
+            color: var(--midnight-blue);
+            font-weight: 600;
+        }
+
+        .checkout-form-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .checkout-form-header {
+            padding: 1.5rem;
+            background-color: var(--midnight-blue);
+            color: var(--white);
+        }
+
+        .checkout-form-header h3 {
+            font-size: 1.3rem;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .checkout-form {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--midnight-blue);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-method:hover {
+            border-color: #ccc;
+        }
+
+        .payment-method.active {
+            border-color: var(--midnight-blue);
+            background-color: rgba(26, 26, 46, 0.05);
+        }
+
+        .payment-method input[type="radio"] {
+            accent-color: var(--midnight-blue);
+            width: 18px;
+            height: 18px;
+        }
+
+        .payment-method-logo {
+            margin-left: auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .payment-method-logo i {
+            font-size: 1.5rem;
+            color: #666;
+        }
+
+        .order-summary {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            height: fit-content;
+        }
+
+        .summary-header {
+            padding: 1.5rem;
+            background-color: var(--midnight-blue);
+            color: var(--white);
+        }
+
+        .summary-header h3 {
+            font-size: 1.3rem;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .summary-content {
+            padding: 1.5rem;
+        }
+
+        .summary-items {
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+
+        .summary-item-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .summary-item-title span {
+            font-weight: 600;
+            color: var(--midnight-blue);
+        }
+
+        .summary-item-price {
+            font-weight: 600;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background-color: #eee;
+            margin: 1.5rem 0;
+        }
+
+        .summary-totals {
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-total-row.grand-total {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--midnight-blue);
+            margin-top: 1rem;
+        }
+
+        .checkout-btn {
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .checkout-btn:hover {
+            background-color: var(--dark-gray);
+        }
+
+        /* About Page */
+        .about-hero {
+            height: 60vh;
+            background-color: var(--midnight-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .about-hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .about-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .about-story {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-story-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-story-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-story-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--midnight-blue);
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .about-story-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .stats-section {
+            background-color: var(--light-gray);
+            padding: 5rem 2rem;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--midnight-blue);
+            margin-bottom: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .stat-title {
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .stat-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background-color: var(--silver);
+        }
+
+        .team-section {
+            padding: 5rem 2rem;
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .member-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--midnight-blue);
+            font-weight: 600;
+        }
+
+        .member-title {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .member-social a {
+            color: #666;
+            transition: var(--transition);
+        }
+
+        .member-social a:hover {
+            color: var(--midnight-blue);
+        }
+
+        /* Contact Page */
+        .contact-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            padding: 2rem;
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            border-radius: 10px;
+            height: fit-content;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .contact-info p {
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            color: var(--silver);
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--silver);
+        }
+
+        .contact-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-text span:first-child {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-social {
+            margin-top: 2rem;
+        }
+
+        .contact-social h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--silver);
+            color: var(--midnight-blue);
+        }
+
+        .contact-form-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+        }
+
+        .contact-form-container h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--midnight-blue);
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .contact-btn {
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--dark-gray);
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--midnight-blue);
+            color: var(--silver);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-about h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-about p {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .footer-about .social-icons {
+            margin-top: 1rem;
+        }
+
+        .footer-about .social-icon {
+            width: 35px;
+            height: 35px;
+            font-size: 1rem;
+        }
+
+        .footer-links h3, .footer-contact h3, .footer-newsletter h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--silver);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-contact i {
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        .footer-newsletter p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .footer-form {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+
+        .footer-form input {
+            flex-grow: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .footer-form button {
+            background-color: var(--silver);
+            color: var(--midnight-blue);
+            border: none;
+            padding: 0 1rem;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-form button:hover {
+            background-color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(192, 192, 192, 0.2);
+        }
+
+        /* Cart Overlay Backdrop */
+        .cart-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+
+            .shop-container {
+                grid-template-columns: 220px 1fr;
+            }
+
+            .product-details-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-story-container, .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-links, .search-bar {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .shop-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                position: fixed;
+                top: 0;
+                left: -280px;
+                width: 280px;
+                height: 100vh;
+                z-index: 1000;
+                transition: var(--transition);
+                overflow-y: auto;
+            }
+            
+            .filters.active {
+                left: 0;
+            }
+            
+            .cart-overlay {
+                width: 350px;
+                right: -350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero {
+                height: 70vh;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .products-grid, .categories-container, .new-arrivals-container, .team-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .hero-btn {
+                padding: 0.8rem 1.8rem;
+            }
+            
+            .cart-overlay {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .products-grid, .categories-container, .new-arrivals-container, .team-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Additional Page Styles */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav class="navbar">
+            <a href="javascript:void(0)" class="logo" data-page="home">
+                <i class="fas fa-moon"></i>Lunar
+            </a>
+
+            <div class="nav-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search products...">
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="javascript:void(0)" class="active" data-page="home">Home</a></li>
+                    <li><a href="javascript:void(0)" data-page="shop">Shop</a></li>
+                    <li><a href="javascript:void(0)" data-page="about">About</a></li>
+                    <li><a href="javascript:void(0)" data-page="contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-right">
+                <div class="nav-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="nav-icon" id="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Floating Cart Button -->
+    <div class="floating-cart" id="floating-cart">
+        <span class="cart-count">0</span>
+        <i class="fas fa-shopping-cart"></i>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <div class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <div class="cart-items">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="javascript:void(0)" class="hero-btn" data-page="shop">Shop Now</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span>$0.00</span>
+            </div>
+            <a href="javascript:void(0)" class="hero-btn" data-page="checkout">Checkout</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Home Page Content -->
+        <div class="page-content active" id="home-page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <img src="https://cdn.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg" alt="Lunar Hero" class="hero-bg">
+                <div class="hero-content">
+                    <h1>Discover the Universe of Shopping</h1>
+                    <p>Explore our wide selection of high-quality products at celestial prices. From fashion to electronics, we've got you covered.</p>
+                    <a href="javascript:void(0)" class="hero-btn" data-page="shop">Shop Now</a>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="section categories">
+                <div class="section-title">
+                    <h2>Featured Categories</h2>
+                    <p>Browse our top categories and find what you're looking for</p>
+                </div>
+                <div class="categories-container">
+                    <div class="category-card" data-category="electronics">
+                        <img src="https://cdn.pixabay.com/photo/2014/08/05/10/30/iphone-410324_1280.jpg" alt="Electronics" class="category-img">
+                        <div class="category-content">
+                            <h3>Electronics</h3>
+                            <p>Cutting-edge technology for modern living</p>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="fashion">
+                        <img src="https://cdn.pixabay.com/photo/2016/11/22/19/08/hangers-1850082_1280.jpg" alt="Fashion" class="category-img">
+                        <div class="category-content">
+                            <h3>Fashion</h3>
+                            <p>Style that speaks volumes about you</p>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="home">
+                        <img src="https://cdn.pixabay.com/photo/2017/08/27/10/16/interior-2685521_1280.jpg" alt="Home" class="category-img">
+                        <div class="category-content">
+                            <h3>Home</h3>
+                            <p>Create your perfect living space</p>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="beauty">
+                        <img src="https://cdn.pixabay.com/photo/2016/02/19/11/35/make-up-1209798_1280.jpg" alt="Beauty" class="category-img">
+                        <div class="category-content">
+                            <h3>Beauty</h3>
+                            <p>Enhance your natural beauty</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Deals Section -->
+            <section class="section top-deals">
+                <div class="section-title">
+                    <h2>Top Deals</h2>
+                    <p>Limited-time offers you don't want to miss</p>
+                </div>
+                <div class="deals-container">
+                    <div class="swiper deals-swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="deal-card">
+                                    <div class="deal-img-container">
+                                        <img src="https://cdn.pixabay.com/photo/2018/01/18/19/06/time-3091031_1280.jpg" alt="Luxury Watch" class="deal-img">
+                                        <span class="deal-tag">30% OFF</span>
+                                    </div>
+                                    <div class="deal-content">
+                                        <h3 class="deal-title">Luxury Chronograph Watch</h3>
+                                        <div class="deal-price">
+                                            <span class="current-price">$199.99</span>
+                                            <span class="original-price">$285.99</span>
+                                        </div>
+                                        <button class="deal-btn">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="deal-card">
+                                    <div class="deal-img-container">
+                                        <img src="https://cdn.pixabay.com/photo/2017/11/27/21/31/computer-2982270_1280.jpg" alt="Premium Laptop" class="deal-img">
+                                        <span class="deal-tag">25% OFF</span>
+                                    </div>
+                                    <div class="deal-content">
+                                        <h3 class="deal-title">Ultra-Slim Performance Laptop</h3>
+                                        <div class="deal-price">
+                                            <span class="current-price">$899.99</span>
+                                            <span class="original-price">$1,199.99</span>
+                                        </div>
+                                        <button class="deal-btn">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="deal-card">
+                                    <div class="deal-img-container">
+                                        <img src="https://cdn.pixabay.com/photo/2016/11/19/18/06/feet-1840619_1280.jpg" alt="Running Shoes" class="deal-img">
+                                        <span class="deal-tag">40% OFF</span>
+                                    </div>
+                                    <div class="deal-content">
+                                        <h3 class="deal-title">Ultra-Comfort Running Shoes</h3>
+                                        <div class="deal-price">
+                                            <span class="current-price">$59.99</span>
+                                            <span class="original-price">$99.99</span>
+                                        </div>
+                                        <button class="deal-btn">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="deal-card">
+                                    <div class="deal-img-container">
+                                        <img src="https://cdn.pixabay.com/photo/2015/06/25/17/21/smart-watch-821557_1280.jpg" alt="Smart Watch" class="deal-img">
+                                        <span class="deal-tag">20% OFF</span>
+                                    </div>
+                                    <div class="deal-content">
+                                        <h3 class="deal-title">Smart Health Tracker Watch</h3>
+                                        <div class="deal-price">
+                                            <span class="current-price">$79.99</span>
+                                            <span class="original-price">$99.99</span>
+                                        </div>
+                                        <button class="deal-btn">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="deal-card">
+                                    <div class="deal-img-container">
+                                        <img src="https://cdn.pixabay.com/photo/2014/07/31/23/00/wristwatch-407096_1280.jpg" alt="Designer Watch" class="deal-img">
+                                        <span class="deal-tag">15% OFF</span>
+                                    </div>
+                                    <div class="deal-content">
+                                        <h3 class="deal-title">Premium Designer Watch</h3>
+                                        <div class="deal-price">
+                                            <span class="current-price">$229.99</span>
+                                            <span class="original-price">$269.99</span>
+                                        </div>
+                                        <button class="deal-btn">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- New Arrivals Section -->
+            <section class="section new-arrivals">
+                <div class="section-title">
+                    <h2>New Arrivals</h2>
+                    <p>Check out our latest products</p>
+                </div>
+                <div class="new-arrivals-container">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="https://cdn.pixabay.com/photo/2016/11/29/11/39/computer-1869236_1280.jpg" alt="Wireless Headphones" class="product-img">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Electronics</span>
+                            <h3 class="product-title">Noise-Canceling Wireless Headphones</h3>
+                            <p class="product-price">$149.99</p>
+                            <button class="product-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="https://cdn.pixabay.com/photo/2016/11/19/15/58/camera-1840054_1280.jpg" alt="Digital Camera" class="product-img">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Electronics</span>
+                            <h3 class="product-title">Professional Digital Camera</h3>
+                            <p class="product-price">$499.99</p>
+                            <button class="product-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="https://cdn.pixabay.com/photo/2020/04/09/08/42/bag-5020447_1280.jpg" alt="Leather Handbag" class="product-img">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Fashion</span>
+                            <h3 class="product-title">Premium Leather Handbag</h3>
+                            <p class="product-price">$89.99</p>
+                            <button class="product-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="https://cdn.pixabay.com/photo/2016/11/18/17/20/flowers-1835619_1280.jpg" alt="Essential Oil Diffuser" class="product-img">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Home</span>
+                            <h3 class="product-title">Ultrasonic Essential Oil Diffuser</h3>
+                            <p class="product-price">$39.99</p>
+                            <button class="product-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="https://cdn.pixabay.com/photo/2021/01/29/13/39/cosmetics-5960806_1280.jpg" alt="Skincare Set" class="product-img">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Beauty</span>
+                            <h3 class="product-title">Luxury Skincare Set</h3>
+                            <p class="product-price">$79.99</p>
+                            <button class="product-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="https://cdn.pixabay.com/photo/2017/11/27/07/02/time-2980690_1280.jpg" alt="Smart Watch" class="product-img">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Electronics</span>
+                            <h3 class="product-title">Advanced Smart Watch</h3>
+                            <p class="product-price">$129.99</p>
+                            <button class="product-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="https://cdn.pixabay.com/photo/2019/07/13/13/42/watch-4334815_1280.jpg" alt="Premium Watch" class="product-img">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Fashion</span>
+                            <h3 class="product-title">Luxury Stainless Steel Watch</h3>
+                            <p class="product-price">$189.99</p>
+                            <button class="product-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="https://cdn.pixabay.com/photo/2015/02/05/01/33/valentines-624440_1280.jpg" alt="Scented Candles" class="product-img">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">Home</span>
+                            <h3 class="product-title">Set of 3 Luxury Scented Candles</h3>
+                            <p class="product-price">$34.99</p>
+                            <button class="product-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter Section -->
+            <section class="newsletter">
+                <div class="newsletter-content">
+                    <h2>Stay Updated</h2>
+                    <p>Subscribe to our newsletter for exclusive offers, new arrivals, and insider-only discounts.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email address">
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Shop Page Content -->
+        <div class="page-content" id="shop-page">
+            <div class="shop-container">
+                <div class="filters">
+                    <div class="filter-section">
+                        <h3 class="filter-title">Categories</h3>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat-all">
+                                <label for="cat-all">All Categories</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat-electronics">
+                                <label for="cat-electronics">Electronics</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat-fashion">
+                                <label for="cat-fashion">Fashion</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat-home">
+                                <label for="cat-home">Home</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat-beauty">
+                                <label for="cat-beauty">Beauty</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3 class="filter-title">Price Range</h3>
+                        <div class="price-range">
+                            <input type="range" min="0" max="1000" value="500" class="price-slider" id="price-slider">
+                            <div class="price-values">
+                                <span>$0</span>
+                                <span id="price-value">$500</span>
+                                <span>$1000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3 class="filter-title">Brands</h3>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="brand-all">
+                                <label for="brand-all">All Brands</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="brand-apple">
+                                <label for="brand-apple">Apple</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="brand-samsung">
+                                <label for="brand-samsung">Samsung</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="brand-sony">
+                                <label for="brand-sony">Sony</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="brand-nike">
+                                <label for="brand-nike">Nike</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="brand-adidas">
+                                <label for="brand-adidas">Adidas</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="clear-filters">Clear All Filters</button>
+                </div>
+
+                <div class="shop-products">
+                    <div class="shop-header">
+                        <div class="results-count">
+                            Showing 1-12 of 48 products
+                        </div>
+                        <select class="sort-select">
+                            <option value="default">Default sorting</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                            <option value="popular">Most Popular</option>
+                        </select>
+                    </div>
+
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2016/11/29/11/39/computer-1869236_1280.jpg" alt="Wireless Headphones" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Electronics</span>
+                                <h3 class="product-title">Noise-Canceling Wireless Headphones</h3>
+                                <p class="product-price">$149.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2016/11/19/15/58/camera-1840054_1280.jpg" alt="Digital Camera" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Electronics</span>
+                                <h3 class="product-title">Professional Digital Camera</h3>
+                                <p class="product-price">$499.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2020/04/09/08/42/bag-5020447_1280.jpg" alt="Leather Handbag" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Fashion</span>
+                                <h3 class="product-title">Premium Leather Handbag</h3>
+                                <p class="product-price">$89.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2016/11/18/17/20/flowers-1835619_1280.jpg" alt="Essential Oil Diffuser" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Home</span>
+                                <h3 class="product-title">Ultrasonic Essential Oil Diffuser</h3>
+                                <p class="product-price">$39.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2021/01/29/13/39/cosmetics-5960806_1280.jpg" alt="Skincare Set" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Beauty</span>
+                                <h3 class="product-title">Luxury Skincare Set</h3>
+                                <p class="product-price">$79.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2017/11/27/07/02/time-2980690_1280.jpg" alt="Smart Watch" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Electronics</span>
+                                <h3 class="product-title">Advanced Smart Watch</h3>
+                                <p class="product-price">$129.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2019/07/13/13/42/watch-4334815_1280.jpg" alt="Premium Watch" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Fashion</span>
+                                <h3 class="product-title">Luxury Stainless Steel Watch</h3>
+                                <p class="product-price">$189.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2015/02/05/01/33/valentines-624440_1280.jpg" alt="Scented Candles" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Home</span>
+                                <h3 class="product-title">Set of 3 Luxury Scented Candles</h3>
+                                <p class="product-price">$34.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2016/11/19/18/06/feet-1840619_1280.jpg" alt="Running Shoes" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Fashion</span>
+                                <h3 class="product-title">Performance Running Shoes</h3>
+                                <p class="product-price">$79.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2018/01/18/19/06/time-3091031_1280.jpg" alt="Luxury Watch" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Fashion</span>
+                                <h3 class="product-title">Luxury Chronograph Watch</h3>
+                                <p class="product-price">$199.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2016/03/27/19/43/samsung-1283938_1280.jpg" alt="Smartphone" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Electronics</span>
+                                <h3 class="product-title">Latest Flagship Smartphone</h3>
+                                <p class="product-price">$799.99</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-img-container">
+                                <img src="https://cdn.pixabay.com/photo/2016/11/23/15/14/mercury-glass-1853500_1280.jpg" alt="Perfume" class="product-img">
+                            </div>
+                            <div class="product-content">
+                                <span class="product-category">Beauty</span>
+                                <h3 class="product-title">Luxury Eau de Parfum</h3>
+                                <p class="product-price">$120.00</p>
+                                <button class="product-btn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-pagination">
+                        <div class="page-item active">1</div>
+                        <div class="page-item">2</div>
+                        <div class="page-item">3</div>
+                        <div class="page-item">4</div>
+                        <div class="page-item">
+                            <i class="fas fa-angle-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Details Page -->
+        <div class="page-content" id="product-details-page">
+            <div class="product-details">
+                <div class="breadcrumbs">
+                    <a href="javascript:void(0)" data-page="home">Home</a>
+                    <span class="separator">/</span>
+                    <a href="javascript:void(0)" data-page="shop">Shop</a>
+                    <span class="separator">/</span>
+                    <a href="javascript:void(0)" data-page="shop">Electronics</a>
+                    <span class="separator">/</span>
+                    <span>Noise-Canceling Wireless Headphones</span>
+                </div>
+
+                <div class="product-details-container">
+                    <div class="product-gallery">
+                        <div class="main-image-container">
+                            <img src="https://cdn.pixabay.com/photo/2016/11/29/11/39/computer-1869236_1280.jpg" alt="Noise-Canceling Wireless Headphones" class="main-image">
+                            <div class="zoom-overlay">
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                        <div class="thumbnails">
+                            <div class="thumbnail active">
+                                <img src="https://cdn.pixabay.com/photo/2016/11/29/11/39/computer-1869236_1280.jpg" alt="Noise-Canceling Wireless Headphones">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://cdn.pixabay.com/photo/2018/09/17/14/27/headphones-3683983_1280.jpg" alt="Noise-Canceling Wireless Headphones">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://cdn.pixabay.com/photo/2019/11/22/16/50/headphones-4646177_1280.jpg" alt="Noise-Canceling Wireless Headphones">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://cdn.pixabay.com/photo/2017/08/06/00/27/music-2587300_1280.jpg" alt="Noise-Canceling Wireless Headphones">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-info">
+                        <span class="product-details-category">Electronics</span>
+                        <h1 class="product-details-title">Noise-Canceling Wireless Headphones</h1>
+                        <p class="product-details-price">$149.99</p>
+                        <div class="product-details-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="review-count">(32 reviews)</span>
+                        </div>
+                        <div class="product-details-description">
+                            <p>Experience premium sound quality with these state-of-the-art wireless headphones. Featuring advanced noise-canceling technology, these headphones create an immersive listening experience by blocking out ambient noise, allowing you to focus on your music, podcasts, or calls.</p>
+                            <p>With up to 30 hours of battery life and comfortable over-ear design, these headphones are perfect for long listening sessions. The sleek, modern design and premium materials ensure both style and durability.</p>
+                        </div>
+
+                        <div class="product-variants">
+                            <div class="variant-group">
+                                <h3 class="variant-title">Color</h3>
+                                <div class="variant-options">
+                                    <div class="color-option active" style="background-color: #000000;"></div>
+                                    <div class="color-option" style="background-color: #FFFFFF;"></div>
+                                    <div class="color-option" style="background-color: #1A1A2E;"></div>
+                                    <div class="color-option" style="background-color: #C0C0C0;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="text" value="1" class="quantity-input" readonly>
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                            <button class="add-to-cart-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="product-meta">
+                            <p class="meta-item">
+                                <span>SKU:</span> HDP-NC100-BLK
+                            </p>
+                            <p class="meta-item">
+                                <span>Category:</span> Electronics, Audio
+                            </p>
+                            <p class="meta-item">
+                                <span>Tags:</span> Headphones, Wireless, Noise-Canceling
+                            </p>
+
+                            <div class="product-share">
+                                <span>Share:</span>
+                                <div class="share-icons">
+                                    <a href="javascript:void(0)" class="share-icon"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="javascript:void(0)" class="share-icon"><i class="fab fa-twitter"></i></a>
+                                    <a href="javascript:void(0)" class="share-icon"><i class="fab fa-instagram"></i></a>
+                                    <a href="javascript:void(0)" class="share-icon"><i class="fab fa-pinterest-p"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-tabs">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="description">Description</button>
+                        <button class="tab-btn" data-tab="specifications">Specifications</button>
+                        <button class="tab-btn" data-tab="reviews">Reviews (32)</button>
+                    </div>
+
+                    <div class="tab-content active" id="description">
+                        <p>These premium noise-canceling wireless headphones deliver an exceptional audio experience with crystal-clear sound quality and powerful bass. The advanced noise-canceling technology effectively blocks out ambient noise, allowing you to enjoy your music without distractions.</p>
+                        <p>Featuring Bluetooth 5.0 connectivity, these headphones provide a stable and reliable wireless connection with a range of up to 10 meters. The built-in microphone enables hands-free calling, and the intuitive touch controls on the ear cups make it easy to manage your music playback and calls.</p>
+                        <p>With a battery life of up to 30 hours, these headphones are perfect for long trips or extended use throughout the day. The quick-charge feature provides 3 hours of playback with just 10 minutes of charging. The foldable design and included carrying case make these headphones highly portable and travel-friendly.</p>
+                        <p>Crafted with premium materials, the memory foam ear cushions and adjustable headband ensure a comfortable fit, even during extended listening sessions. The sleek, minimalist design and high-quality finishes make these headphones as stylish as they are functional.</p>
+                    </div>
+
+                    <div class="tab-content" id="specifications">
+                        <p><strong>Audio Specifications:</strong></p>
+                        <ul>
+                            <li>Driver Size: 40mm</li>
+                            <li>Frequency Response: 20Hz - 20kHz</li>
+                            <li>Impedance: 32 ohms</li>
+                            <li>Sensitivity: 103dB/mW</li>
+                        </ul>
+                        <p><strong>Connectivity:</strong></p>
+                        <ul>
+                            <li>Bluetooth Version: 5.0</li>
+                            <li>Wireless Range: Up to 10m (33ft)</li>
+                            <li>Supported Bluetooth Profiles: A2DP, AVRCP, HSP, HFP</li>
+                            <li>Audio Codecs: SBC, AAC, aptX</li>
+                        </ul>
+                        <p><strong>Battery:</strong></p>
+                        <ul>
+                            <li>Battery Capacity: 700mAh</li>
+                            <li>Playback Time: Up to 30 hours (ANC on), Up to 40 hours (ANC off)</li>
+                            <li>Charging Time: 2 hours</li>
+                            <li>Quick Charge: 10 minutes for 3 hours playback</li>
+                        </ul>
+                        <p><strong>Physical Specifications:</strong></p>
+                        <ul>
+                            <li>Weight: 250g</li>
+                            <li>Materials: Premium plastic, protein leather ear cushions, stainless steel sliders</li>
+                            <li>Colors Available: Black, White, Navy, Silver</li>
+                        </ul>
+                        <p><strong>Box Contents:</strong></p>
+                        <ul>
+                            <li>Wireless Headphones</li>
+                            <li>Carrying Case</li>
+                            <li>USB-C Charging Cable</li>
+                            <li>3.5mm Audio Cable</li>
+                            <li>User Manual</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" id="reviews">
+                        <p>Review content will be added in a future update.</p>
+                    </div>
+                </div>
+
+                <section class="section related-products">
+                    <div class="section-title">
+                        <h2>Related Products</h2>
+                        <p>You might also like these</p>
+                    </div>
+                    <div class="swiper related-swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="product-card">
+                                    <div class="product-img-container">
+                                        <img src="https://cdn.pixabay.com/photo/2020/10/18/09/16/music-5664426_1280.jpg" alt="Wireless Earbuds" class="product-img">
+                                    </div>
+                                    <div class="product-content">
+                                        <span class="product-category">Electronics</span>
+                                        <h3 class="product-title">True Wireless Earbuds</h3>
+                                        <p class="product-price">$89.99</p>
+                                        <button class="product-btn">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="product-card">
+                                    <div class="product-img-container">
+                                        <img src="https://cdn.pixabay.com/photo/2015/01/20/12/51/imac-605421_1280.jpg" alt="Bluetooth Speaker" class="product-img">
+                                    </div>
+                                    <div class="product-content">
+                                        <span class="product-category">Electronics</span>
+                                        <h3 class="product-title">Portable Bluetooth Speaker</h3>
+                                        <p class="product-price">$69.99</p>
+                                        <button class="product-btn">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="product-card">
+                                    <div class="product-img-container">
+                                        <img src="https://cdn.pixabay.com/photo/2015/05/31/10/55/man-791049_1280.jpg" alt="Wireless Headphones" class="product-img">
+                                    </div>
+                                    <div class="product-content">
+                                        <span class="product-category">Electronics</span>
+                                        <h3 class="product-title">Premium DJ Headphones</h3>
+                                        <p class="product-price">$199.99</p>
+                                        <button class="product-btn">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="product-card">
+                                    <div class="product-img-container">
+                                        <img src="https://cdn.pixabay.com/photo/2013/07/13/12/17/headphone-159569_1280.png" alt="Gaming Headset" class="product-img">
+                                    </div>
+                                    <div class="product-content">
+                                        <span class="product-category">Electronics</span>
+                                        <h3 class="product-title">Professional Gaming Headset</h3>
+                                        <p class="product-price">$129.99</p>
+                                        <button class="product-btn">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div class="page-content" id="checkout-page">
+            <div class="checkout-container">
+                <div class="checkout-left">
+                    <div class="checkout-steps">
+                        <div class="checkout-step">
+                            <div class="step-number active">1</div>
+                            <div class="step-title active">Shipping</div>
+                        </div>
+                        <div class="checkout-step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Payment</div>
+                        </div>
+                        <div class="checkout-step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Confirmation</div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-form-container">
+                        <div class="checkout-form-header">
+                            <h3>Shipping Information</h3>
+                        </div>
+                        <form class="checkout-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="first-name">First Name</label>
+                                    <input type="text" class="form-control" id="first-name" placeholder="Enter first name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="last-name">Last Name</label>
+                                    <input type="text" class="form-control" id="last-name" placeholder="Enter last name">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter email address">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="Enter phone number">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="address">Address</label>
+                                <input type="text" class="form-control" id="address" placeholder="Enter street address">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="city">City</label>
+                                    <input type="text" class="form-control" id="city" placeholder="Enter city">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="state">State/Province</label>
+                                    <input type="text" class="form-control" id="state" placeholder="Enter state/province">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="zip">Postal Code</label>
+                                    <input type="text" class="form-control" id="zip" placeholder="Enter postal code">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="country">Country</label>
+                                    <input type="text" class="form-control" id="country" placeholder="Enter country">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="checkout-form-container" style="margin-top: 2rem;">
+                        <div class="checkout-form-header">
+                            <h3>Payment Method</h3>
+                        </div>
+                        <div class="checkout-form">
+                            <div class="payment-methods">
+                                <label class="payment-method active">
+                                    <input type="radio" name="payment" checked>
+                                    <span>Credit Card</span>
+                                    <div class="payment-method-logo">
+                                        <i class="fab fa-cc-visa"></i>
+                                        <i class="fab fa-cc-mastercard"></i>
+                                        <i class="fab fa-cc-amex"></i>
+                                    </div>
+                                </label>
+                                <label class="payment-method">
+                                    <input type="radio" name="payment">
+                                    <span>PayPal</span>
+                                    <div class="payment-method-logo">
+                                        <i class="fab fa-paypal"></i>
+                                    </div>
+                                </label>
+                                <label class="payment-method">
+                                    <input type="radio" name="payment">
+                                    <span>Apple Pay</span>
+                                    <div class="payment-method-logo">
+                                        <i class="fab fa-apple-pay"></i>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <div class="summary-header">
+                        <h3>Order Summary</h3>
+                    </div>
+                    <div class="summary-content">
+                        <div class="summary-items">
+                            <div class="summary-item">
+                                <div class="summary-item-title">
+                                    <span>2x</span> Noise-Canceling Wireless Headphones
+                                </div>
+                                <div class="summary-item-price">$299.98</div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-item-title">
+                                    <span>1x</span> Premium Leather Handbag
+                                </div>
+                                <div class="summary-item-price">$89.99</div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-item-title">
+                                    <span>1x</span> Advanced Smart Watch
+                                </div>
+                                <div class="summary-item-price">$129.99</div>
+                            </div>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-totals">
+                            <div class="summary-total-row">
+                                <span>Subtotal</span>
+                                <span>$519.96</span>
+                            </div>
+                            <div class="summary-total-row">
+                                <span>Shipping</span>
+                                <span>$9.99</span>
+                            </div>
+                            <div class="summary-total-row">
+                                <span>Tax</span>
+                                <span>$31.20</span>
+                            </div>
+                            <div class="summary-total-row grand-total">
+                                <span>Total</span>
+                                <span>$561.15</span>
+                            </div>
+                        </div>
+
+                        <button class="checkout-btn">
+                            <i class="fas fa-lock"></i>
+                            Complete Purchase
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div class="page-content" id="about-page">
+            <section class="about-hero">
+                <img src="https://cdn.pixabay.com/photo/2016/11/08/05/20/sunset-1807524_1280.jpg" alt="About Lunar" class="about-hero-bg">
+                <div class="about-hero-content">
+                    <h1>About Lunar</h1>
+                    <p>Founded in 2020, Lunar was born from a passion to create a shopping experience as magical as the moon itself. Our mission is to provide high-quality, thoughtfully curated products that enhance your everyday life.</p>
+                </div>
+            </section>
+
+            <section class="about-story">
+                <div class="about-story-container">
+                    <div class="about-story-img">
+                        <img src="https://cdn.pixabay.com/photo/2019/04/16/13/34/office-4131386_1280.jpg" alt="Lunar Story">
+                    </div>
+                    <div class="about-story-content">
+                        <h2>Our Story</h2>
+                        <p>Lunar began with a simple idea: create a shopping destination that feels as wondrous as gazing at the night sky. Our founders, avid stargazers and design enthusiasts, wanted to bring the elegance and mystery of the cosmos to everyday shopping.</p>
+                        <p>What started as a small online boutique has grown into a comprehensive e-commerce platform offering products across multiple categories, all united by our commitment to quality, innovation, and customer satisfaction.</p>
+                        <p>Our name, Lunar, reflects our philosophy. Just as the moon influences the tides, we aim to influence the flow of modern retail by offering a shopping experience that is both grounding and elevating. We carefully select each product in our inventory, ensuring it meets our standards for quality, design, and sustainability.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-title">Years of Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10k+</div>
+                        <div class="stat-title">Happy Customers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5k+</div>
+                        <div class="stat-title">Products</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-title">Customer Support</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team-section">
+                <div class="team-container">
+                    <div class="section-title">
+                        <h2>Meet Our Team</h2>
+                        <p>The creative minds behind Lunar</p>
+                    </div>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="https://cdn.pixabay.com/photo/2019/11/03/20/11/portrait-4599553_1280.jpg" alt="Team Member" class="member-img">
+                            <div class="member-info">
+                                <h3 class="member-name">Sarah Johnson</h3>
+                                <p class="member-title">Founder & CEO</p>
+                                <div class="member-social">
+                                    <a href="javascript:void(0)"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="javascript:void(0)"><i class="fab fa-twitter"></i></a>
+                                    <a href="javascript:void(0)"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://cdn.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg" alt="Team Member" class="member-img">
+                            <div class="member-info">
+                                <h3 class="member-name">Michael Chen</h3>
+                                <p class="member-title">Co-Founder & CTO</p>
+                                <div class="member-social">
+                                    <a href="javascript:void(0)"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="javascript:void(0)"><i class="fab fa-twitter"></i></a>
+                                    <a href="javascript:void(0)"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://cdn.pixabay.com/photo/2018/03/06/22/57/portrait-3204843_1280.jpg" alt="Team Member" class="member-img">
+                            <div class="member-info">
+                                <h3 class="member-name">Elena Rodriguez</h3>
+                                <p class="member-title">Creative Director</p>
+                                <div class="member-social">
+                                    <a href="javascript:void(0)"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="javascript:void(0)"><i class="fab fa-behance"></i></a>
+                                    <a href="javascript:void(0)"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://cdn.pixabay.com/photo/2017/08/12/18/31/male-2634974_1280.jpg" alt="Team Member" class="member-img">
+                            <div class="member-info">
+                                <h3 class="member-name">David Patel</h3>
+                                <p class="member-title">Head of Operations</p>
+                                <div class="member-social">
+                                    <a href="javascript:void(0)"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="javascript:void(0)"><i class="fab fa-twitter"></i></a>
+                                    <a href="javascript:void(0)"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="newsletter">
+                <div class="newsletter-content">
+                    <h2>Join Our Journey</h2>
+                    <p>Subscribe to our newsletter for insider updates, exclusive offers, and more.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email address">
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div class="page-content" id="contact-page">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <p>Have questions or feedback? We'd love to hear from you! Our team is ready to help with any inquiries you may have about our products, services, or anything else.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <span>Address</span>
+                                <span>1234 Stellar Way, Moonlight City, MC 98765</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <span>Phone</span>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <span>Email</span>
+                                <span>hello@lunarstore.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <span>Hours</span>
+                                <span>Monday - Friday: 9am - 6pm <br>Saturday: 10am - 4pm <br>Sunday: Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <h3>Follow Us</h3>
+                        <div class="social-icons">
+                            <a href="javascript:void(0)" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="javascript:void(0)" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="javascript:void(0)" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="javascript:void(0)" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <h2>Send Us a Message</h2>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label class="form-label" for="contact-name">Your Name</label>
+                            <input type="text" class="form-control" id="contact-name" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-email">Email Address</label>
+                            <input type="email" class="form-control" id="contact-email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-subject">Subject</label>
+                            <input type="text" class="form-control" id="contact-subject" placeholder="What is this regarding?">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-message">Message</label>
+                            <textarea class="form-control" id="contact-message" placeholder="Type your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="contact-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Lunar</h3>
+                <p>At Lunar, we're dedicated to bringing you a stellar shopping experience with carefully curated products across fashion, electronics, home decor, and beauty.</p>
+                <div class="social-icons">
+                    <a href="javascript:void(0)" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="javascript:void(0)" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="javascript:void(0)" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="javascript:void(0)" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="javascript:void(0)" data-page="home">Home</a></li>
+                    <li><a href="javascript:void(0)" data-page="shop">Shop</a></li>
+                    <li><a href="javascript:void(0)" data-page="about">About Us</a></li>
+                    <li><a href="javascript:void(0)" data-page="contact">Contact</a></li>
+                    <li><a href="javascript:void(0)">Blog</a></li>
+                    <li><a href="javascript:void(0)">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="javascript:void(0)" data-category="electronics">Electronics</a></li>
+                    <li><a href="javascript:void(0)" data-category="fashion">Fashion</a></li>
+                    <li><a href="javascript:void(0)" data-category="home">Home Decor</a></li>
+                    <li><a href="javascript:void(0)" data-category="beauty">Beauty</a></li>
+                    <li><a href="javascript:void(0)" data-category="accessories">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Newsletter</h3>
+                <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                <div class="footer-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <p>By subscribing, you agree to our Privacy Policy.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Lunar. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script id="app-script">
+        // DOM Elements
+        const header = document.getElementById('header');
+        const floatingCart = document.getElementById('floating-cart');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const closeCartBtn = document.getElementById('close-cart');
+        const cartIcon = document.getElementById('cart-icon');
+        const pageLinks = document.querySelectorAll('[data-page]');
+        const pageContents = document.querySelectorAll('.page-content');
+        const priceSlider = document.getElementById('price-slider');
+        const priceValue = document.getElementById('price-value');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+
+        // Cart Functions
+        function openCart() {
+            cartOverlay.classList.add('active');
+            cartBackdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartOverlay.classList.remove('active');
+            cartBackdrop.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Navigation Functions
+        function navigateToPage(pageId) {
+            pageContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            const targetPage = document.getElementById(`${pageId}-page`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+            
+            // Update active nav link
+            pageLinks.forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Close any mobile menu if open
+            if (document.querySelector('.mobile-menu-open')) {
+                document.querySelector('.mobile-menu-open').classList.remove('mobile-menu-open');
+            }
+        }
+
+        // Event Listeners
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-shrink');
+            } else {
+                header.classList.remove('header-shrink');
+            }
+        });
+
+        floatingCart.addEventListener('click', openCart);
+        cartIcon.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+
+        pageLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.dataset.page;
+                navigateToPage(pageId);
+            });
+        });
+
+        // Product Details Page
+        if (tabBtns) {
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.dataset.tab;
+                    
+                    // Remove active class from all buttons and contents
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding content
+                    btn.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+
+        // Price Range Slider
+        if (priceSlider) {
+            priceSlider.addEventListener('input', () => {
+                priceValue.textContent = `$${priceSlider.value}`;
+            });
+        }
+
+        // Thumbnail Gallery
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.querySelector('.main-image');
+
+        if (thumbnails && mainImage) {
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    // Update main image
+                    mainImage.src = thumb.querySelector('img').src;
+                    
+                    // Update active thumbnail
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                });
+            });
+        }
+
+        // Product Quantity
+        const minusBtn = document.querySelector('.quantity-btn.minus');
+        const plusBtn = document.querySelector('.quantity-btn.plus');
+        const quantityInput = document.querySelector('.quantity-input');
+
+        if (minusBtn && plusBtn && quantityInput) {
+            minusBtn.addEventListener('click', () => {
+                let quantity = parseInt(quantityInput.value);
+                if (quantity > 1) {
+                    quantityInput.value = quantity - 1;
+                }
+            });
+
+            plusBtn.addEventListener('click', () => {
+                let quantity = parseInt(quantityInput.value);
+                quantityInput.value = quantity + 1;
+            });
+        }
+
+        // Initialize Swiper
+        document.addEventListener('DOMContentLoaded', () => {
+            // Deals Swiper
+            const dealsSwiper = new Swiper('.deals-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                    },
+                    992: {
+                        slidesPerView: 3,
+                    },
+                    1200: {
+                        slidesPerView: 4,
+                    }
+                },
+                autoplay: {
+                    delay: 5000,
+                }
+            });
+
+            // Related Products Swiper
+            const relatedSwiper = new Swiper('.related-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                    },
+                    992: {
+                        slidesPerView: 3,
+                    },
+                    1200: {
+                        slidesPerView: 4,
+                    }
+                }
+            });
+        });
+
+        // Add to Cart Functionality
+        const addToCartBtns = document.querySelectorAll('.product-btn, .deal-btn, .add-to-cart-btn');
+        let cartCount = 0;
+
+        addToCartBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                cartCount++;
+                document.querySelector('.cart-count').textContent = cartCount;
+                
+                // Show confirmation message
+                const confirmation = document.createElement('div');
+                confirmation.textContent = 'Added to cart!';
+                confirmation.style.position = 'fixed';
+                confirmation.style.bottom = '100px';
+                confirmation.style.right = '30px';
+                confirmation.style.backgroundColor = 'var(--midnight-blue)';
+                confirmation.style.color = 'var(--white)';
+                confirmation.style.padding = '1rem';
+                confirmation.style.borderRadius = '5px';
+                confirmation.style.zIndex = '1000';
+                document.body.appendChild(confirmation);
+                
+                // Remove confirmation after 2 seconds
+                setTimeout(() => {
+                    confirmation.remove();
+                }, 2000);
+            });
+        });
+
+        // Mobile Menu Toggle
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const mobileMenu = document.createElement('div');
+                mobileMenu.className = 'mobile-menu';
+                mobileMenu.style.position = 'fixed';
+                mobileMenu.style.top = '0';
+                mobileMenu.style.left = '0';
+                mobileMenu.style.width = '100%';
+                mobileMenu.style.height = '100%';
+                mobileMenu.style.backgroundColor = 'var(--midnight-blue)';
+                mobileMenu.style.zIndex = '2000';
+                mobileMenu.style.display = 'flex';
+                mobileMenu.style.flexDirection = 'column';
+                mobileMenu.style.padding = '2rem';
+                
+                const closeBtn = document.createElement('div');
+                closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                closeBtn.style.position = 'absolute';
+                closeBtn.style.top = '2rem';
+                closeBtn.style.right = '2rem';
+                closeBtn.style.color = 'var(--white)';
+                closeBtn.style.fontSize = '1.5rem';
+                closeBtn.style.cursor = 'pointer';
+                
+                const mobileLinks = document.createElement('ul');
+                mobileLinks.style.listStyle = 'none';
+                mobileLinks.style.marginTop = '5rem';
+                
+                pageLinks.forEach(link => {
+                    if (link.parentElement.tagName === 'LI') {
+                        const li = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.textContent = link.textContent;
+                        a.href = 'javascript:void(0)';
+                        a.dataset.page = link.dataset.page;
+                        a.style.color = 'var(--white)';
+                        a.style.fontSize = '1.5rem';
+                        a.style.textDecoration = 'none';
+                        a.style.padding = '1rem 0';
+                        a.style.display = 'block';
+                        a.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
+                        
+                        a.addEventListener('click', () => {
+                            navigateToPage(a.dataset.page);
+                            document.body.removeChild(mobileMenu);
+                        });
+                        
+                        li.appendChild(a);
+                        mobileLinks.appendChild(li);
+                    }
+                });
+                
+                closeBtn.addEventListener('click', () => {
+                    document.body.removeChild(mobileMenu);
+                });
+                
+                mobileMenu.appendChild(closeBtn);
+                mobileMenu.appendChild(mobileLinks);
+                document.body.appendChild(mobileMenu);
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        // Color Variant Selection
+        const colorOptions = document.querySelectorAll('.color-option');
+        if (colorOptions) {
+            colorOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                });
+            });
+        }
+
+        // Size Variant Selection
+        const variantOptions = document.querySelectorAll('.variant-option:not(.color-option)');
+        if (variantOptions) {
+            variantOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const parentGroup = option.closest('.variant-group');
+                    parentGroup.querySelectorAll('.variant-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    option.classList.add('active');
+                });
+            });
+        }
+
+        // Form Submission Prevention
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'Processing...';
+                
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                    
+                    // Show confirmation message
+                    const confirmation = document.createElement('div');
+                    confirmation.textContent = 'Form submitted successfully!';
+                    confirmation.style.position = 'fixed';
+                    confirmation.style.bottom = '100px';
+                    confirmation.style.right = '30px';
+                    confirmation.style.backgroundColor = 'var(--midnight-blue)';
+                    confirmation.style.color = 'var(--white)';
+                    confirmation.style.padding = '1rem';
+                    confirmation.style.borderRadius = '5px';
+                    confirmation.style.zIndex = '1000';
+                    document.body.appendChild(confirmation);
+                    
+                    // Remove confirmation after 2 seconds
+                    setTimeout(() => {
+                        confirmation.remove();
+                    }, 2000);
+                    
+                    // Clear form
+                    form.reset();
+                }, 1500);
+            });
+        });
+
+        // Category Cards Linking to Shop
+        const categoryCards = document.querySelectorAll('.category-card');
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                navigateToPage('shop');
+            });
+        });
+    </script>
+</body>
+</html>
